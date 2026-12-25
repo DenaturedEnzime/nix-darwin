@@ -140,6 +140,7 @@ in
       ${cfg.activationScripts.keyboard.text}
       ${cfg.activationScripts.fonts.text}
       ${cfg.activationScripts.nvram.text}
+      ${cfg.activationScripts.appleDeveloperTools.text}
       ${cfg.activationScripts.mas.text}
       ${cfg.activationScripts.homebrew.text}
 
@@ -162,6 +163,9 @@ in
     system.activationScripts.extraActivation.text = mkDefault "";
     system.activationScripts.preActivation.text = mkDefault "";
     system.activationScripts.postActivation.text = mkDefault "";
+
+    # Needed as `environment.appleDeveloperTools` only sets this when enabled.
+    system.activationScripts.appleDeveloperTools.text = mkDefault "";
 
   };
 }
