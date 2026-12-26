@@ -21,12 +21,16 @@
     }
 
     echo checking the stub names the requested tool >&2
-    expectBlocked git "$developerDir/usr/bin/xcrun" git --version
     expectBlocked xcrun "$developerDir/usr/bin/xcrun" --show-sdk-path
     expectBlocked xcrun "$developerDir/usr/bin/xcrun" not-an-apple-tool
     expectBlocked xcrun "$developerDir/usr/bin/xcrun"
 
-    echo checking an Apple shim dispatches to the stub >&2
-    DEVELOPER_DIR="$developerDir" expectBlocked git /usr/bin/git --version
+    # Apple's shims aren't available in the Nix sandbox
+    if [[ -x /usr/bin/git ]]; then
+      expectBlocked git "$developerDir/usr/bin/xcrun" git --version
+
+      echo checking an Apple shim dispatches to the stub >&2
+      DEVELOPER_DIR="$developerDir" expectBlocked git /usr/bin/git --version
+    fi
   '';
 }
