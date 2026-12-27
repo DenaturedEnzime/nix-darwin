@@ -96,6 +96,7 @@
   ./services/privoxy
   ./services/rayfish.nix
   ./services/redis
+  ./services/screen-sharing.nix
   ./services/sketchybar
   ./services/skhd
   ./services/spacebar

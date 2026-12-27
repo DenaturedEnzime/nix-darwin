@@ -183,6 +183,8 @@ in
   tests.services-openssh-allowusers-list = makeTest ./tests/services-openssh-allowusers-list.nix;
   tests.services-privoxy = makeTest ./tests/services-privoxy.nix;
   tests.services-redis = makeTest ./tests/services-redis.nix;
+  tests.services-screen-sharing = makeTest ./tests/services-screen-sharing.nix;
+  tests.services-screen-sharing-disabled = makeTest ./tests/services-screen-sharing-disabled.nix;
   tests.services-skhd = makeTest ./tests/services-skhd.nix;
   tests.services-spacebar = makeTest ./tests/services-spacebar.nix;
   tests.services-spotifyd = makeTest ./tests/services-spotifyd.nix;
